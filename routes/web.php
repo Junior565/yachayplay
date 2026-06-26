@@ -9,6 +9,10 @@ use App\Http\Controllers\TeacherDashboardController;
 use App\Http\Controllers\AiQuestionController;
 use App\Http\Controllers\SyncProgressController;
 use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\LanguageController;
+
+// Language route
+Route::post('/language/{lang}', [LanguageController::class, 'change'])->name('language.change');
 
 // YachayPlay Routes
 Route::prefix('yachayplay')->name('yachayplay.')->group(function () {

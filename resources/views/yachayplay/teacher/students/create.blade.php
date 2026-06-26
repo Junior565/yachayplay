@@ -2,7 +2,7 @@
 @section('title', 'Crear Estudiante - YachayPlay')
 
 @section('content')
-<section class="bg-[#F6F8F8] max-w-4xl mx-auto mt-8 px-4 md:px-6 py-8 md:py-6">
+<section class="bg-[#F6F8F8] max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-6 overflow-auto">
     <div class="w-full bg-white shadow-md rounded-lg p-6">
         <h1 class="text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3">
             <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -46,8 +46,8 @@
                 </div>
 
                 <div class="flex gap-4 pt-4">
-                    <button type="submit" 
-                            class="flex-1 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-indigo-700 transition-colors flex items-center justify-center gap-2">
+                    <button type="submit"
+                            class="flex-1 bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                         </svg>

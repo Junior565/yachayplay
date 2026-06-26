@@ -42,11 +42,13 @@
                 <!-- Question in Spanish -->
                 <div class="mb-6">
                     <h2 class="text-2xl font-bold text-gray-800 mb-4" id="question-es">
-                        <!-- Question will be loaded dynamically -->
+                        {{ $questions[0]->question_es }}
                     </h2>
-                    <p class="text-lg text-emerald-700 italic hidden" id="question-qu">
-                        <!-- Quechua translation will be loaded dynamically -->
-                    </p>
+                    @if($student->preferred_language === 'qu' || $questions[0]->question_qu)
+                        <p class="text-lg text-emerald-700 italic" id="question-qu">
+                            {{ $questions[0]->question_qu }}
+                        </p>
+                    @endif
                 </div>
 
                 <!-- Options -->
