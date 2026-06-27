@@ -1,75 +1,76 @@
 @extends('layouts.app')
-@section('title', 'Blog - Administracion')
+@section('title', $student->name . ' - YachayPlay')
 
 @section('content')
-    <div class="container mx-auto px-4 py-8">
-        <!-- Header -->
-        <header class="flex justify-between items-center mb-8">
-            <a href="{{ route('yachayplay.teacher.dashboard') }}" class="text-blue-600 hover:text-blue-800 font-medium">
-                ← Volver al Dashboard
+    <div class="px-4 md:px-6 py-8 md:py-6">
+        {{-- Header --}}
+        <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+            <a href="{{ route('yachayplay.teacher.dashboard') }}" class="text-yachay-orange hover:text-yachay-orange-dark font-medium">
+                &larr; Volver al Dashboard
             </a>
             <div class="text-center">
-                <h1 class="text-3xl font-bold text-slate-800">{{ $student->name }}</h1>
-                <p class="text-indigo-700">{{ $student->grade }} • {{ $student->community }}</p>
+                <h1 class="text-3xl yachay-heading">{{ $student->name }}</h1>
+                <p class="text-yachay-orange-dark font-medium">{{ $student->grade }} &bull; {{ $student->community }}</p>
             </div>
-            <div class="bg-white rounded-full px-4 py-2 shadow-lg">
-                <span class="text-amber-600 font-bold">{{ $student->total_score }} ⭐</span>
+            <div class="yachay-score-pill">
+                <span>{{ $student->total_score }}</span>
+                <span class="animate-pulse-star">⭐</span>
             </div>
         </header>
 
-        <!-- Student Info -->
-        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
-            <div class="grid md:grid-cols-4 gap-4">
+        {{-- Student Info --}}
+        <div class="yachay-card mb-6">
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="text-center">
-                    <div class="w-20 h-20 mx-auto bg-blue-100 rounded-full flex items-center justify-center mb-2">
+                    <div class="w-20 h-20 mx-auto bg-yachay-yellow rounded-full flex items-center justify-center mb-2">
                         <span class="text-4xl">👤</span>
                     </div>
-                    <p class="font-bold text-gray-800">{{ $student->name }}</p>
+                    <p class="font-bold text-yachay-text">{{ $student->name }}</p>
                 </div>
-                <div class="bg-blue-50 rounded-xl p-4 text-center">
+                <div class="bg-yachay-cream rounded-xl p-4 text-center border border-yachay-yellow">
                     <p class="text-gray-600 text-sm">Grado</p>
-                    <p class="text-xl font-bold text-blue-800">{{ $student->grade }}</p>
+                    <p class="text-xl font-bold text-yachay-blue">{{ $student->grade }}</p>
                 </div>
-                <div class="bg-green-50 rounded-xl p-4 text-center">
+                <div class="bg-yachay-cream rounded-xl p-4 text-center border border-yachay-yellow">
                     <p class="text-gray-600 text-sm">Comunidad</p>
-                    <p class="text-xl font-bold text-green-800">{{ $student->community }}</p>
+                    <p class="text-xl font-bold text-yachay-green-dark">{{ $student->community }}</p>
                 </div>
-                <div class="bg-amber-50 rounded-xl p-4 text-center">
+                <div class="bg-yachay-cream rounded-xl p-4 text-center border border-yachay-yellow">
                     <p class="text-gray-600 text-sm">Idioma</p>
-                    <p class="text-xl font-bold text-amber-800">{{ $student->preferred_language === 'qu' ? 'Quechua' : 'Español' }}</p>
+                    <p class="text-xl font-bold text-yachay-orange">{{ $student->preferred_language === 'qu' ? 'Quechua' : 'Espanol' }}</p>
                 </div>
             </div>
         </div>
 
-        <!-- Analysis Stats -->
-        <div class="grid md:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white rounded-xl shadow p-4 text-center">
+        {{-- Analysis Stats --}}
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="yachay-stat-card text-center">
                 <p class="text-gray-600 text-sm">Puntaje Total</p>
-                <p class="text-2xl font-bold text-slate-800">{{ $analysis['total_score'] }}</p>
+                <p class="text-2xl font-bold text-yachay-text">{{ $analysis['total_score'] }}</p>
             </div>
-            <div class="bg-white rounded-xl shadow p-4 text-center">
+            <div class="yachay-stat-card text-center">
                 <p class="text-gray-600 text-sm">Preguntas Totales</p>
-                <p class="text-2xl font-bold text-slate-800">{{ $analysis['total_questions'] }}</p>
+                <p class="text-2xl font-bold text-yachay-text">{{ $analysis['total_questions'] }}</p>
             </div>
-            <div class="bg-white rounded-xl shadow p-4 text-center">
-                <p class="text-gray-600 text-sm">Precisión</p>
-                <p class="text-2xl font-bold text-green-600">{{ $analysis['accuracy_percentage'] }}%</p>
+            <div class="yachay-stat-card text-center">
+                <p class="text-gray-600 text-sm">Precision</p>
+                <p class="text-2xl font-bold text-yachay-green">{{ $analysis['accuracy_percentage'] }}%</p>
             </div>
-            <div class="bg-white rounded-xl shadow p-4 text-center">
+            <div class="yachay-stat-card text-center">
                 <p class="text-gray-600 text-sm">Tiempo Promedio</p>
-                <p class="text-2xl font-bold text-blue-600">{{ $analysis['average_time_seconds'] }}s</p>
+                <p class="text-2xl font-bold text-yachay-blue">{{ $analysis['average_time_seconds'] }}s</p>
             </div>
         </div>
 
-        <!-- AI Feedback -->
-        <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl shadow-lg p-6 mb-6 border-2 border-emerald-200">
-            <h3 class="text-xl font-bold text-emerald-800 mb-3">🤖 Feedback de IA Pedagógica</h3>
+        {{-- AI Feedback --}}
+        <div class="yachay-alert-success mb-6">
+            <h3 class="text-xl font-bold text-yachay-green-dark mb-3">🤖 Feedback de IA Pedagogica</h3>
             <p class="text-gray-700 text-lg">{{ $feedback }}</p>
         </div>
 
-        <!-- Recommendations -->
-        <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
-            <h3 class="text-xl font-bold text-slate-800 mb-4">📋 Recomendaciones</h3>
+        {{-- Recommendations --}}
+        <div class="yachay-card mb-6">
+            <h3 class="text-xl font-bold yachay-heading mb-4">📋 Recomendaciones</h3>
             @foreach($recommendations['recommendations'] as $recommendation)
                 <div class="flex items-start gap-3 mb-3">
                     <span class="text-2xl">💡</span>
@@ -78,17 +79,17 @@
             @endforeach
         </div>
 
-        <!-- Achievements -->
+        {{-- Achievements --}}
         @if($student->achievements->count() > 0)
-            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
-                <h3 class="text-xl font-bold text-slate-800 mb-4">🏆 Logros Desbloqueados</h3>
+            <div class="yachay-card mb-6">
+                <h3 class="text-xl font-bold yachay-heading mb-4">🏆 Logros Desbloqueados</h3>
                 <div class="grid md:grid-cols-2 gap-4">
                     @foreach($student->achievements as $achievement)
-                        <div class="bg-amber-50 rounded-xl p-4 border border-amber-200">
+                        <div class="bg-yachay-cream rounded-xl p-4 border-2 border-yachay-yellow">
                             <div class="flex items-center gap-3">
                                 <span class="text-3xl">🎖️</span>
                                 <div>
-                                    <p class="font-bold text-amber-800">{{ $achievement->title }}</p>
+                                    <p class="font-bold text-yachay-orange-dark">{{ $achievement->title }}</p>
                                     <p class="text-sm text-gray-600">{{ $achievement->description }}</p>
                                     <p class="text-xs text-gray-500">{{ $achievement->unlocked_at->format('d/m/Y H:i') }}</p>
                                 </div>
@@ -99,42 +100,42 @@
             </div>
         @endif
 
-        <!-- Progress History -->
-        <div class="bg-white rounded-2xl shadow-lg p-6">
-            <h3 class="text-xl font-bold text-slate-800 mb-4">📊 Historial de Progreso</h3>
+        {{-- Progress History --}}
+        <div class="yachay-card">
+            <h3 class="text-xl font-bold yachay-heading mb-4">📊 Historial de Progreso</h3>
             @if($student->progress->count() > 0)
                 <div class="overflow-x-auto">
-                    <table class="w-full">
+                    <table class="yachay-table">
                         <thead>
-                            <tr class="border-b border-gray-200">
-                                <th class="text-left py-3 px-4 text-gray-600 font-medium">Juego</th>
-                                <th class="text-left py-3 px-4 text-gray-600 font-medium">Resultado</th>
-                                <th class="text-left py-3 px-4 text-gray-600 font-medium">Puntaje</th>
-                                <th class="text-left py-3 px-4 text-gray-600 font-medium">Tiempo</th>
-                                <th class="text-left py-3 px-4 text-gray-600 font-medium">Fecha</th>
+                            <tr>
+                                <th>Juego</th>
+                                <th>Resultado</th>
+                                <th>Puntaje</th>
+                                <th>Tiempo</th>
+                                <th>Fecha</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($student->progress->sortByDesc('created_at') as $progress)
-                                <tr class="border-b border-gray-100 hover:bg-gray-50">
-                                    <td class="py-3 px-4 text-gray-800">{{ $progress->game->title }}</td>
-                                    <td class="py-3 px-4">
+                                <tr>
+                                    <td class="text-yachay-text">{{ $progress->game->title }}</td>
+                                    <td>
                                         @if($progress->is_correct)
-                                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-sm">✓ Correcto</span>
+                                            <span class="yachay-badge-green">✓ Correcto</span>
                                         @else
-                                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-sm">✗ Incorrecto</span>
+                                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-semibold bg-red-100 text-red-700">✗ Incorrecto</span>
                                         @endif
                                     </td>
-                                    <td class="py-3 px-4 font-bold text-amber-600">{{ $progress->score }} pts</td>
-                                    <td class="py-3 px-4 text-gray-600">{{ $progress->time_spent }}s</td>
-                                    <td class="py-3 px-4 text-gray-600">{{ $progress->created_at->format('d/m/Y H:i') }}</td>
+                                    <td class="font-bold text-yachay-orange">{{ $progress->score }} pts</td>
+                                    <td class="text-gray-600">{{ $progress->time_spent }}s</td>
+                                    <td class="text-gray-600">{{ $progress->created_at->format('d/m/Y H:i') }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
             @else
-                <p class="text-gray-500 text-center py-8">No hay progreso registrado aún</p>
+                <p class="text-gray-500 text-center py-8">No hay progreso registrado aun</p>
             @endif
         </div>
     </div>
