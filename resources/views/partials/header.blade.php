@@ -1,4 +1,11 @@
 <aside class="yachay-sidebar">
+    {{-- Mobile Close Button --}}
+    <button id="mobile-close-btn" class="lg:hidden absolute top-4 right-4 p-2 text-gray-500 hover:text-yachay-orange">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+    </button>
+
     {{-- Branding --}}
     <div class="p-6 border-b-2 border-yachay-yellow">
         <div class="flex items-center gap-3">

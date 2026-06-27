@@ -21,9 +21,11 @@ class GameController extends Controller
             $query->where('game_id', $game->id);
         }]);
         
-        $totalScore = $student->progress->sum('score');
         $correctCount = $student->progress->where('is_correct', true)->count();
         $totalCount = $student->progress->count();
+        
+        // Calcular puntaje en base 0-20 según porcentaje de correctas
+        $totalScore = $totalCount > 0 ? round(($correctCount / $totalCount) * 20, 1) : 0;
         
         return view('yachayplay.result', compact('student', 'game', 'totalScore', 'correctCount', 'totalCount'));
     }

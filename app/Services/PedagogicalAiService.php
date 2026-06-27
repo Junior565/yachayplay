@@ -212,10 +212,12 @@ class PedagogicalAiService
             ->with(['game', 'question'])
             ->get();
 
-        $totalScore = $progress->sum('score');
         $totalQuestions = $progress->count();
         $correctAnswers = $progress->where('is_correct', true)->count();
         $accuracy = $totalQuestions > 0 ? round(($correctAnswers / $totalQuestions) * 100, 2) : 0;
+        
+        // Calcular puntaje en base 0-20
+        $totalScore = $totalQuestions > 0 ? round(($correctAnswers / $totalQuestions) * 20, 1) : 0;
         $avgTime = $totalQuestions > 0 ? round($progress->avg('time_spent'), 2) : 0;
 
         $gamesPlayed = $progress->pluck('game_id')->unique()->count();

@@ -25,8 +25,12 @@ class Student extends Model
         return $this->hasMany(Achievement::class);
     }
 
-    public function getTotalScoreAttribute(): int
+    public function getTotalScoreAttribute(): float
     {
-        return $this->progress()->sum('score');
+        $progress = $this->progress();
+        $totalCount = $progress->count();
+        $correctCount = $progress->where('is_correct', true)->count();
+        
+        return $totalCount > 0 ? round(($correctCount / $totalCount) * 20, 1) : 0;
     }
 }

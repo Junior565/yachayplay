@@ -23,15 +23,20 @@ class TeacherDashboardController extends Controller
         $totalGames = Game::count();
         $totalProgress = Progress::count();
 
-        $averageScore = $totalProgress > 0
-            ? Progress::avg('score')
-            : 0;
+        // Calcular promedio en escala 0-20
+        $allProgress = Progress::all();
+        $totalQuestions = $allProgress->count();
+        $correctAnswers = $allProgress->where('is_correct', true)->count();
+        $averageScore = $totalQuestions > 0 ? round(($correctAnswers / $totalQuestions) * 20, 1) : 0;
 
         $lowPerformanceStudents = Student::with('progress')
             ->get()
             ->filter(function ($student) {
-                $avg = $student->progress->avg('score');
-                return $avg < 10;
+                $progress = $student->progress;
+                $totalCount = $progress->count();
+                $correctCount = $progress->where('is_correct', true)->count();
+                $avg = $totalCount > 0 ? ($correctCount / $totalCount) * 20 : 0;
+                return $avg < 10; // Menos de 10 en escala 0-20 (50%)
             })
             ->values();
 

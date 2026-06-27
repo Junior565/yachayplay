@@ -25,4 +25,15 @@ class Game extends Model
     {
         return $this->hasMany(Progress::class);
     }
+
+    public function getTypeTranslatedAttribute(): string
+    {
+        return match($this->type) {
+            'mathematics' => 'matemáticas',
+            'literacy' => 'literacidad',
+            'memory' => 'memoria',
+            'word_match' => 'palabras',
+            default => $this->type
+        };
+    }
 }

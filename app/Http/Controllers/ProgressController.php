@@ -25,9 +25,14 @@ class ProgressController extends Controller
 
         // Check for achievement unlock
         $student = Student::find($validated['student_id']);
-        $totalScore = $student->progress()->sum('score');
+        $progress = $student->progress();
+        $totalCount = $progress->count();
+        $correctCount = $progress->where('is_correct', true)->count();
         
-        if ($totalScore >= 50 && !$student->achievements()->where('title', 'Explorador de Kotosh')->exists()) {
+        // Calcular puntaje en base 0-20
+        $totalScore = $totalCount > 0 ? round(($correctCount / $totalCount) * 20, 1) : 0;
+        
+        if ($totalScore >= 15 && !$student->achievements()->where('title', 'Explorador de Kotosh')->exists()) {
             Achievement::create([
                 'student_id' => $student->id,
                 'title' => 'Explorador de Kotosh',

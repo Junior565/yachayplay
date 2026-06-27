@@ -292,6 +292,27 @@
         overflow-y: auto;
         box-shadow: 2px 0 12px rgba(0,0,0,0.06);
         border-right: 3px solid var(--color-yachay-yellow);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        transition: transform 0.3s ease;
+    }
+
+    @media (max-width: 1023px) {
+        .yachay-sidebar {
+            transform: translateX(-100%);
+        }
+
+        .yachay-sidebar:not(.-translate-x-full) {
+            transform: translateX(0);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .yachay-sidebar {
+            transform: translateX(0);
+        }
     }
 
     .yachay-sidebar-link {
